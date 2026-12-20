@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Tokens from docs/design-system.md (Tết Đông Hồ Tarot) */
+/* Design tokens */
 @theme {
   --color-giay-diep: #fbf7ee;
   --color-giay-diep-card: #f4ecd8;

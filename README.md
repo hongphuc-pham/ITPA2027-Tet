@@ -7,10 +7,14 @@ Live: https://hongphuc-pham.github.io/ITPA2027-Tet/ · Deep link: `?card=19`
 ## Develop
 
 ```bash
-npm install
-npm run dev        # http://localhost:3000
-npm run build      # static site in out/ (served under /ITPA2027-Tet)
+make look       # build, then open it in your browser
+make dev        # live reload at http://localhost:3000
+make build      # static site in out/ (served under /ITPA2027-Tet)
+make preview    # serve the existing build at http://localhost:4173/ITPA2027-Tet/
 ```
+
+Run `make` to list every target. On Windows, install it once with `winget install ezwinports.make`, then reopen the terminal.
+Without make: `npm install`, then `npm run dev`, or `npm run build` and `npm start`.
 
 ## Structure
 
@@ -22,8 +26,8 @@ src/data/tarot.json card meanings & messages (edit text here)
 src/lib/tarot.ts    data helpers, image paths, input validation
 public/cards/       00.webp … 77.webp + back.webp
 public/images/      tet-frame.webp (background print)
-docs/design-system.md
-scripts/convert-images.mjs  regenerates public/ assets from the raw Stitch export
+scripts/convert-images.mjs  regenerates public/ assets from the raw design export
+scripts/preview.mjs  serves out/ locally like GitHub Pages
 ```
 
 ## Deploy

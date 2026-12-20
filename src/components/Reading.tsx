@@ -2,8 +2,7 @@
 
 import { motion, useReducedMotion, type Variants } from "motion/react";
 import type { TarotCard } from "@/lib/tarot";
-import { MAX_CARD, suitOf } from "@/lib/tarot";
-import { Divider, Icon } from "./Ornaments";
+import { Icon } from "./Ornaments";
 
 const ASPECTS = [
   { key: "career", label: "Sự nghiệp", icon: Icon.work, tint: "text-vermilion-2" },
@@ -43,27 +42,12 @@ export function Reading({ card }: { card: TarotCard }) {
       className="flex flex-col gap-4 [perspective:1200px]"
       aria-label={`Luận giải lá bài số ${card.number}`}
     >
-      {/* Title + overview */}
+      {/* Overview */}
       <motion.article variants={v} className="paper woodcut-frame relative overflow-hidden rounded-xl p-6 sm:p-7">
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="inline-flex min-w-11 items-center justify-center rounded-md bg-vermilion-2 px-2.5 py-1 font-mono text-base font-semibold tabular-nums text-white shadow-[inset_0_-2px_0_rgba(0,0,0,0.25)]">
-            {card.number}
-          </span>
-          <span className="font-mono text-xs tabular-nums text-paper-muted">
-            {card.number} / {MAX_CARD}
-          </span>
-          <span className="ml-auto rounded-full border border-jade/40 bg-jade/10 px-3 py-1 text-[11px] font-semibold tracking-wide text-jade uppercase">
-            {suitOf(card.number)}
-          </span>
-        </div>
-        <h2 className="mt-4 font-display text-[34px] leading-[38px] font-bold text-ink sm:text-[44px] sm:leading-[48px]">
-          {card.title}
-        </h2>
-        <Divider className="my-4 text-gold" />
-        <div className="flex items-center gap-2 text-vermilion-2">
-          <Icon.sparkle className="size-4" />
-          <h3 className="font-body text-sm font-semibold tracking-wide uppercase">Tổng quan</h3>
-        </div>
+        <header className="flex items-center gap-2 text-vermilion-2">
+          <Icon.sparkle className="size-5" />
+          <h2 className="font-display text-[28px] leading-8 font-bold">Tổng quan</h2>
+        </header>
         <p className="mt-2 font-body text-[15px] leading-[26px] text-ink/90">{card.overview}</p>
       </motion.article>
 

@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "npx serve out",
+    "start": "node scripts/preview.mjs",
     "images": "node scripts/convert-images.mjs"
   },
   "dependencies": {

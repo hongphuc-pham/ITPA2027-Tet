@@ -7,7 +7,7 @@ import { TetScene } from "./TetScene";
 import { CardStage } from "./CardStage";
 import { SearchBar } from "./SearchBar";
 import { Reading } from "./Reading";
-import { Divider, Icon, SealTet } from "./Ornaments";
+import { Icon, SealTet } from "./Ornaments";
 
 function readCardFromUrl(): number | null {
   const v = new URLSearchParams(window.location.search).get("card");
@@ -104,31 +104,8 @@ export function TarotApp() {
               <SealTet className="size-14 drop-shadow-[0_6px_14px_rgba(168,40,29,0.6)]" />
             </motion.div>
           </motion.div>
-          <motion.p
-            {...rise(0.2)}
-            className="mt-5 font-body text-xs font-semibold tracking-[0.3em] text-gold-soft uppercase"
-          >
-            Tết Đông Hồ Tarot · Bộ 78 lá bài Dê
-          </motion.p>
-          <motion.h1
-            {...rise(0.3)}
-            className="mt-3 font-display text-[40px] leading-[44px] font-bold text-balance text-on-night sm:text-[64px] sm:leading-[68px]"
-          >
-            Tra Cứu Lá Bài{" "}
-            <span className="bg-gradient-to-r from-gold-soft via-[#ffd98a] to-gold bg-clip-text text-transparent">
-              Tết
-            </span>
-          </motion.h1>
-          <motion.div {...rise(0.4)}>
-            <Divider className="mt-4 text-gold" />
-          </motion.div>
-          <motion.p
-            {...rise(0.45)}
-            className="mt-4 max-w-md font-body text-[15px] leading-[26px] text-pretty text-on-night-2"
-          >
-            Nhập số lá bài từ 0 đến 77 để lật bài và đón nhận thông điệp tích cực cho năm mới.
-          </motion.p>
-          <motion.div {...rise(0.55)} className="mt-7 flex w-full justify-center">
+          <h1 className="sr-only">Tra cứu lá bài Tết</h1>
+          <motion.div {...rise(0.2)} className="mt-7 flex w-full justify-center">
             <SearchBar onSubmit={(n) => select(n)} onRandom={random} />
           </motion.div>
         </header>
@@ -140,7 +117,7 @@ export function TarotApp() {
             data ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" : "justify-items-center"
           }`}
         >
-          <motion.div {...rise(0.65)} className="flex flex-col items-center gap-6 lg:sticky lg:top-8">
+          <motion.div {...rise(0.3)} className="flex flex-col items-center gap-6 lg:sticky lg:top-8">
             <CardStage card={card} onDraw={random} />
 
             <AnimatePresence>

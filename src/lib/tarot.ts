@@ -28,14 +28,6 @@ export const cardImage = (n: number) => `${BASE}/cards/${String(n).padStart(2, "
 export const CARD_BACK = `${BASE}/cards/back.webp`;
 export const FRAME_IMAGE = `${BASE}/images/tet-frame.webp`;
 
-export function suitOf(n: number): string {
-  if (n <= 21) return "Ẩn Chính · Major Arcana";
-  if (n <= 35) return "Bộ Gậy · Wands";
-  if (n <= 49) return "Bộ Kiếm · Swords";
-  if (n <= 63) return "Bộ Cốc · Cups";
-  return "Bộ Tiền · Pentacles";
-}
-
 /** Parses user input; returns a card number or an error message in Vietnamese. */
 export function parseCardNumber(input: string): { ok: true; value: number } | { ok: false; error: string } {
   const trimmed = input.trim();
