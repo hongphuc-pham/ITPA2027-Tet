@@ -11,7 +11,6 @@ const IMG_OUT = "public/images";
 await mkdir(CARDS_OUT, { recursive: true });
 await mkdir(IMG_OUT, { recursive: true });
 await mkdir("src/data", { recursive: true });
-await mkdir("docs", { recursive: true });
 
 const dirs = (await readdir(SRC, { withFileTypes: true })).filter((d) => d.isDirectory());
 
@@ -36,6 +35,5 @@ await toWebp(
   1600,
 );
 await copyFile("materials/tarot.json", "src/data/tarot.json");
-await copyFile(path.join(SRC, "t_t_ng_h_tarot_design_system.md"), "docs/design-system.md");
 
-console.log(`Converted ${count} card faces + back + frame. Copied tarot.json and design doc.`);
+console.log(`Converted ${count} card faces + back + frame. Copied tarot.json.`);
