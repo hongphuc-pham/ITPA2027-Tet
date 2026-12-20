@@ -80,14 +80,12 @@ export function TarotApp() {
 
   const data = card !== null ? CARDS[card] : null;
 
-  const rise = (delay: number) =>
-    reduce
-      ? {}
-      : {
-          initial: { opacity: 0, y: 28, filter: "blur(6px)" },
-          animate: { opacity: 1, y: 0, filter: "blur(0px)" },
-          transition: { duration: 0.9, delay, ease: [0.2, 0, 0, 1] as const },
-        };
+  // `initial` is baked into the static HTML, so reduced motion must still animate to visible, just instantly.
+  const rise = (delay: number) => ({
+    initial: { opacity: 0, y: 28, filter: "blur(6px)" },
+    animate: { opacity: 1, y: 0, filter: "blur(0px)" },
+    transition: reduce ? { duration: 0 } : { duration: 0.9, delay, ease: [0.2, 0, 0, 1] as const },
+  });
 
   return (
     <div className="relative min-h-dvh overflow-x-clip">
@@ -148,13 +146,16 @@ export function TarotApp() {
           <AnimatePresence mode="wait">{data && <Reading key={data.number} card={data} />}</AnimatePresence>
         </main>
 
-        <footer className="border-t border-outline-2/70 py-6 text-center">
-          <p className="font-display text-lg font-semibold text-on-night">
-            Chúc bạn một năm mới bình an, sáng trong và rực rỡ
-          </p>
-          <p className="mt-1 font-body text-xs text-outline">
-            Mọi thông điệp đều mang tinh thần tích cực và truyền cảm hứng đầu xuân
-          </p>
+        {/* Bottom padding keeps the text above the bánh chưng layer */}
+        <footer className="pt-6 pb-[calc(var(--u)*190)] text-center">
+          <div className="mx-auto w-fit rounded-2xl border border-outline-2/70 bg-night-2/90 px-6 py-3">
+            <p className="font-display text-lg font-semibold text-on-night">
+              Chúc bạn một năm mới bình an, sáng trong và rực rỡ
+            </p>
+            <p className="mt-1 font-body text-xs text-on-night-2">
+              Mọi thông điệp đều mang tinh thần tích cực và truyền cảm hứng đầu xuân
+            </p>
+          </div>
         </footer>
       </div>
     </div>

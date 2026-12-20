@@ -79,7 +79,7 @@ export function CardStage({ card, onDraw }: { card: number | null; onDraw: () =>
       <motion.div
         aria-hidden="true"
         className="absolute top-1/2 left-1/2 -z-10 size-[130%] -translate-x-1/2 -translate-y-1/2 rounded-full"
-        style={{ background: "radial-gradient(circle, rgba(255,185,77,0.35), rgba(168,40,29,0.18) 40%, transparent 68%)" }}
+        style={{ background: "radial-gradient(closest-side, rgba(255,185,77,0.35), rgba(168,40,29,0.18) 58%, transparent)" }}
         animate={reduce ? undefined : { scale: [1, 1.08, 1], opacity: [0.75, 1, 0.75] }}
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
       />

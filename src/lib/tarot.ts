@@ -26,7 +26,7 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export const cardImage = (n: number) => `${BASE}/cards/${String(n).padStart(2, "0")}.webp`;
 export const CARD_BACK = `${BASE}/cards/back.webp`;
-export const FRAME_IMAGE = `${BASE}/images/tet-frame.webp`;
+export const sceneImage = (name: string) => `${BASE}/scene/${name}.webp`;
 
 /** Parses user input; returns a card number or an error message in Vietnamese. */
 export function parseCardNumber(input: string): { ok: true; value: number } | { ok: false; error: string } {

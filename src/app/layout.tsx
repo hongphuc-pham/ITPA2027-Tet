@@ -22,7 +22,7 @@ const sourceCode = Source_Code_Pro({
 });
 
 export const metadata: Metadata = {
-  title: "Tết Đông Hồ Tarot — Tra Cứu Lá Bài",
+  title: "ITPA2027-Tet",
   description: "Nhập số lá bài từ 0 đến 77 để nhận thông điệp đầu xuân từ bộ bài Dê Đông Hồ.",
 };
 

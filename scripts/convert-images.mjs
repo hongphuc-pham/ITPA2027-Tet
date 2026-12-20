@@ -6,10 +6,8 @@ import sharp from "sharp";
 
 const SRC = "materials/stitch_vietnamese_goat_healing_tarot";
 const CARDS_OUT = "public/cards";
-const IMG_OUT = "public/images";
 
 await mkdir(CARDS_OUT, { recursive: true });
-await mkdir(IMG_OUT, { recursive: true });
 await mkdir("src/data", { recursive: true });
 
 const dirs = (await readdir(SRC, { withFileTypes: true })).filter((d) => d.isDirectory());
@@ -29,11 +27,6 @@ for (const d of dirs) {
   }
 }
 
-await toWebp(
-  path.join(SRC, "t_t_ng_h_tarot_trang_ch/images/image_1.png"),
-  path.join(IMG_OUT, "tet-frame.webp"),
-  1600,
-);
 await copyFile("materials/tarot.json", "src/data/tarot.json");
 
-console.log(`Converted ${count} card faces + back + frame. Copied tarot.json.`);
+console.log(`Converted ${count} card faces + back. Copied tarot.json.`);

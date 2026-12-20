@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "node scripts/preview.mjs",
-    "images": "node scripts/convert-images.mjs"
+    "images": "node scripts/convert-images.mjs",
+    "scene": "node scripts/cut-scene.mjs"
   },
   "dependencies": {
     "motion": "15.0.3",

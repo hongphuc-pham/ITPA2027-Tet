@@ -25,8 +25,9 @@ src/components/     TetScene (layered parallax background), CardStage (3D flip),
 src/data/tarot.json card meanings & messages (edit text here)
 src/lib/tarot.ts    data helpers, image paths, input validation
 public/cards/       00.webp … 77.webp + back.webp
-public/images/      tet-frame.webp (background print)
+public/scene/       transparent sprites cut from the Đông Hồ print (background layers)
 scripts/convert-images.mjs  regenerates public/ assets from the raw design export
+scripts/cut-scene.mjs  recuts public/scene/ from the print (npm run scene)
 scripts/preview.mjs  serves out/ locally like GitHub Pages
 ```
 

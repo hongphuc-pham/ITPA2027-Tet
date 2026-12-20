@@ -30,6 +30,12 @@
   --ease-enter: cubic-bezier(0.2, 0, 0, 1);
 }
 
+/* Scene unit: 1 source px of the Đông Hồ print. Every background sprite is sized,
+   placed and moved in --u, so the whole scene scales with the viewport. */
+:root {
+  --u: clamp(0.42px, calc(0.04vw + 0.055vh), 1.8px);
+}
+
 html {
   color-scheme: dark;
   background: var(--color-night);
@@ -81,7 +87,87 @@ input[type="number"] {
   -webkit-backface-visibility: hidden;
 }
 
+/* Background scene */
+.scene-pop {
+  animation: scene-pop 1.1s cubic-bezier(0.3, 1.45, 0.5, 1) both;
+}
+.scene-sway {
+  animation: scene-sway var(--dur, 8s) ease-in-out infinite alternate;
+}
+.scene-hover {
+  animation: scene-hover var(--dur, 8s) ease-in-out infinite alternate;
+}
+.scene-fall {
+  animation: scene-fall var(--dur) linear infinite;
+}
+.scene-ember {
+  animation: scene-ember var(--dur) linear infinite;
+}
+/* Pop-up book: each piece unfolds from the edge it is attached to (--px, --py, --fold). */
+@keyframes scene-pop {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translate(var(--px, 0), var(--py, 0)) rotateX(var(--fold, 0deg)) scale(0.8);
+  }
+  40% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: perspective(900px);
+  }
+}
+@keyframes scene-sway {
+  from {
+    transform: rotate(calc(var(--sway) * -1));
+  }
+  to {
+    transform: rotate(var(--sway));
+  }
+}
+@keyframes scene-hover {
+  from {
+    transform: translate(0, calc(var(--u) * -9)) rotate(-3deg);
+  }
+  to {
+    transform: translate(calc(var(--u) * 16), calc(var(--u) * 9)) rotate(4deg);
+  }
+}
+@keyframes scene-fall {
+  from {
+    transform: translate(0, -12vh) rotate(0deg);
+  }
+  50% {
+    transform: translate(var(--drift), 50vh) rotate(calc(var(--spin) / 2));
+  }
+  to {
+    transform: translate(0, 112vh) rotate(var(--spin));
+  }
+}
+@keyframes scene-ember {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.6);
+  }
+  50% {
+    opacity: 0.8;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-140px) scale(0.8);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .scene-pop,
+  .scene-sway,
+  .scene-hover {
+    animation: none;
+  }
+  .scene-fall,
+  .scene-ember {
+    display: none;
+  }
   *,
   *::before,
   *::after {

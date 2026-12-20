@@ -49,7 +49,7 @@ export function SearchBar({ onSubmit, onRandom }: { onSubmit: (n: number) => voi
           <motion.button
             type="submit"
             whileTap={{ scale: 0.96 }}
-            className="inline-flex h-13 flex-1 items-center justify-center gap-2 rounded-full border border-[#c4453a] bg-vermilion-2 px-6 font-body text-[15px] font-semibold text-white shadow-[0_6px_20px_-6px_rgba(168,40,29,0.9),inset_0_1px_0_rgba(255,255,255,0.2)] transition-colors duration-150 hover:bg-vermilion focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-soft sm:flex-none"
+            className="inline-flex h-13 flex-1 items-center justify-center gap-2 rounded-full border border-[#c4453a] bg-vermilion-2 px-4 whitespace-nowrap sm:px-6 font-body text-[15px] font-semibold text-white shadow-[0_6px_20px_-6px_rgba(168,40,29,0.9),inset_0_1px_0_rgba(255,255,255,0.2)] transition-colors duration-150 hover:bg-vermilion focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-soft sm:flex-none"
           >
             <Icon.search className="size-[18px]" />
             Tra cứu
